@@ -1,0 +1,60 @@
+header:
+  version: 14
+
+repos:
+  poky:
+    url: "https://git.yoctoproject.org/poky"
+    commit: 04085ff4ec5c9a362adb9c2aaf493faaff027d7d
+    path: sources/poky
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+  meta-openembedded:
+    url: https://github.com/openembedded/meta-openembedded
+    commit: cbbaa82238cd60f08c9b9cb58dde59d5f9318c7b
+    path: sources/meta-openembedded
+    layers: 
+      meta-oe:
+      meta-python:
+      meta-networking:
+      meta-multimedia:
+  meta-qt5:
+    url: https://github.com/meta-qt5/meta-qt5
+    commit: 036b791361abbc6abe8d31e88f71792cc7ed5cfd
+    path: sources/meta-qt5
+  meta-xilinx:
+    url: https://github.com/Xilinx/meta-xilinx
+    commit: d4732aa636e6764c64030083a20975283c2352d5
+    path: sources/meta-xilinx
+    layers:
+      meta-xilinx-core:
+      meta-xilinx-bsp:
+      meta-xilinx-standalone:
+  meta-xilinx-tools:
+    url: https://github.com/Xilinx/meta-xilinx-tools
+    commit: 280695ffd7ae40009e37b568dd9a7c5cbab5bfbd
+    path: sources/meta-xilinx-tools
+  meta-kria:
+    url: https://github.com/Xilinx/meta-kria
+    commit: c6c75805883c3f36795ee9275f511bc560e3b4e5
+    path: sources/meta-kria
+  meta-alvium-avt:
+    url: https://github.com/alliedvision/meta-alvium-avt
+    branch: langdale
+    path: sources/meta-alvium-avt
+  meta-alvium-bitstream:
+    url: https://github.com/alliedvision/meta-alvium-bitstream
+    branch: dev
+    path: sources/meta-alvium-bitstream
+
+local_conf_header:
+  avt-kria-settings: |
+    EXTRA_IMAGE_FEATURES = "debug-tweaks"
+    DISTRO_FEATURES:remove = "libmali"
+
+    INITRAMFS_IMAGE:k26-smk-kv = ""
+    RAMDISK_IMAGE1:k26-smk-kv = ""
+
+    IMAGE_BOOT_FILES:remove = "${INITRAMFS_IMAGE}-${MACHINE}.cpio.gz.u-boot"
+    
