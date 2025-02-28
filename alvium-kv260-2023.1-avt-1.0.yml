@@ -1,6 +1,10 @@
 header:
   version: 14
 
+distro: poky
+machine: k26-smk-kv
+target: avs-image-alvium-validation
+
 repos:
   poky:
     url: "https://git.yoctoproject.org/poky"
