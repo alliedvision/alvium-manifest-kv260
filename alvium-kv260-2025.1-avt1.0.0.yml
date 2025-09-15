@@ -1,0 +1,80 @@
+header:
+  version: 14
+
+distro: poky
+machine: k26-smk-kv
+target: av-camera-reference-image-weston
+
+repos:
+  poky:
+    url: "https://git.yoctoproject.org/poky"
+    branch: scarthgap
+    path: layers/poky
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+  meta-openembedded:
+    url: https://github.com/openembedded/meta-openembedded
+    branch: scarthgap
+    path: layers/meta-openembedded
+    layers: 
+      meta-oe:
+      meta-python:
+      meta-networking:
+      meta-multimedia:
+  meta-qt5:
+    url: https://github.com/meta-qt5/meta-qt5
+    branch: scarthgap
+    path: layers/meta-qt5
+  meta-arm:
+    url: git://git.yoctoproject.org/meta-arm
+    branch: scarthgap
+    path: layers/meta-arm
+    layers:
+      meta-arm:
+      meta-arm-toolchain:
+  meta-xilinx:
+    url: https://github.com/Xilinx/meta-xilinx
+    branch: rel-v2025.1
+    path: layers/meta-xilinx
+    layers:
+      meta-xilinx-core:
+      meta-xilinx-bsp:
+      meta-xilinx-standalone:
+      meta-xilinx-multimedia: 
+      meta-xilinx-mali400:
+  meta-xilinx-tools:
+    url: https://github.com/Xilinx/meta-xilinx-tools
+    branch: rel-v2025.1
+    path: layers/meta-xilinx-tools
+  meta-kria:
+    url: https://github.com/Xilinx/meta-kria
+    branch: rel-v2025.1
+    path: layers/meta-kria
+  meta-alliedvision:
+    url: https://github.com/alliedvision/meta-alliedvision
+    branch: scarthgap
+    path: layers/meta-alliedvision
+  meta-alliedvision-xlnx:
+    url: https://github.com/alliedvision/meta-alliedvision-xlnx
+    branch: scarthgap
+    path: layers/meta-alliedvision-xlnx
+
+local_conf_header:
+  avt-kria-settings: |
+    EXTRA_IMAGE_FEATURES = "debug-tweaks"
+    DISTRO_FEATURES:remove = "libmali"
+
+    INITRAMFS_IMAGE:k26-smk-kv = ""
+    RAMDISK_IMAGE1:k26-smk-kv = ""
+
+    IMAGE_BOOT_FILES:remove = "${INITRAMFS_IMAGE}-${MACHINE}.cpio.gz.u-boot"
+#  vimbax_license_accept: |
+#    LICENSE_FLAGS_ACCEPTED:append = " commercial_vimbax "
+#  faac_license_accept: |
+#    LICENSE_FLAGS_ACCEPTED:append = " commercial_faac "
+#  faad2_license_accept: |
+#    LICENSE_FLAGS_ACCEPTED:append = " commercial_faad2 "
+#  xilinx_license_accept: |
+#    LICENSE_FLAGS_ACCEPTED:append = " xilinx "
