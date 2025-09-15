@@ -70,6 +70,8 @@ local_conf_header:
     RAMDISK_IMAGE1:k26-smk-kv = ""
 
     IMAGE_BOOT_FILES:remove = "${INITRAMFS_IMAGE}-${MACHINE}.cpio.gz.u-boot"
+  image_fstypes:
+    IMAGE_FSTYPES:append = " wic.zst wic.bmap "     
 #  vimbax_license_accept: |
 #    LICENSE_FLAGS_ACCEPTED:append = " commercial_vimbax "
 #  faac_license_accept: |
