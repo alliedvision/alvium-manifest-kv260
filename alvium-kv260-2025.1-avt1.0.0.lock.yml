@@ -17,6 +17,6 @@ overrides:
         meta-kria:
             commit: d26189f4bec87dc56af95324254540a7f2634aeb
         meta-alliedvision:
-            commit: b73209caa9b23d372a3e872760f9f3c339607d84
+            commit: 3698f78da9c7002a5de411f0997e7eb88faa35b9
         meta-alliedvision-xlnx:
             commit: 9c93c0c726058c6f39c3d45a747e7c04edeb16bb
