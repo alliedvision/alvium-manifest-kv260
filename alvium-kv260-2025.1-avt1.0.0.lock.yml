@@ -19,4 +19,4 @@ overrides:
         meta-alliedvision:
             commit: 3698f78da9c7002a5de411f0997e7eb88faa35b9
         meta-alliedvision-xlnx:
-            commit: 9c93c0c726058c6f39c3d45a747e7c04edeb16bb
+            commit: 41bc0e70d15a0aca04ab28e79efe55d59396cdf7
